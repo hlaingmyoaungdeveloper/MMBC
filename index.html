@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myanmar Astrology Calculator</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    
+    <!-- Google Fonts: Inter for English, Padauk for Myanmar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Flatpickr CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css" id="flatpickr-dark-theme" disabled>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Theme Toggle -->
+        <div class="theme-switch-wrapper position-absolute top-0 end-0 p-3">
+            <button id="themeToggle" class="btn btn-outline-secondary rounded-circle" aria-label="Toggle Dark Mode">
+                <i class="bi bi-moon-stars-fill"></i>
+            </button>
+        </div>
+
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-xl-6 text-center mb-5">
+                    <h1 class="display-4 fw-bold gradient-text mb-3">Myanmar Astrology</h1>
+                    <p class="lead text-muted">Discover your Mahabote, Nakhat, and more.</p>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <!-- Input Section -->
+                <div class="col-lg-5 mb-4">
+                    <div class="glass-card p-4 h-100">
+                        <h4 class="mb-4"><i class="bi bi-calendar-date text-primary me-2"></i>Enter Birth Date</h4>
+                        <form id="astrologyForm">
+                            <div class="mb-4">
+                                <label for="birthDate" class="form-label text-muted">Gregorian (English) Date</label>
+                                <input type="date" class="form-control form-control-lg bg-transparent" id="birthDate" required max="">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg w-100 btn-calculate">
+                                <span>Calculate Now</span>
+                                <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Results Section (Initially Hidden) -->
+                <div class="col-lg-7" id="resultContainer" style="display: none;">
+                    <div class="glass-card p-4" id="captureArea">
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-end mb-3 action-buttons" data-html2canvas-ignore>
+                            <button class="btn btn-sm btn-outline-secondary me-2" id="btnCopy" title="Copy Text"><i class="bi bi-clipboard"></i></button>
+                            <button class="btn btn-sm btn-outline-secondary me-2" id="btnDownload" title="Download Image"><i class="bi bi-download"></i></button>
+                            <button class="btn btn-sm btn-outline-secondary me-2" id="btnShare" title="Share"><i class="bi bi-share"></i></button>
+                            <button class="btn btn-sm btn-outline-secondary" id="btnPrint" title="Print"><i class="bi bi-printer"></i></button>
+                        </div>
+
+                        <!-- User Info Summary -->
+                        <div class="row g-3 mb-4 text-center">
+                            <div class="col-6">
+                                <div class="info-box blue-box p-3 rounded">
+                                    <small class="d-block text-muted mb-1">English DOB</small>
+                                    <strong id="resEngDate" class="fs-5">-</strong>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="info-box blue-box p-3 rounded">
+                                    <small class="d-block text-muted mb-1">Myanmar DOB</small>
+                                    <strong id="resMmDate" class="fs-5 mm-font">-</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Core Results -->
+                        <div class="row g-3">
+                            <!-- Mahabote -->
+                            <div class="col-md-6">
+                                <div class="result-card p-3 rounded h-100 cursor-pointer" id="cardMahabote" onclick="window.showDetails('mahabote')">
+                                    <div class="d-flex align-items-center mb-2 justify-content-between">
+                                        <div class="d-flex align-items-center">
+                                            <i class="bi bi-stars fs-4 me-2 icon-color"></i>
+                                            <h5 class="mb-0">Mahabote (မဟာဘုတ်)</h5>
+                                        </div>
+                                        <i class="bi bi-info-circle"></i>
+                                    </div>
+                                    <h3 class="mm-font mt-3 mb-2" id="resMahabote">-</h3>
+                                    <p class="text-sm opacity-75 mb-0" id="descMahabote">Sign based on weekday and year.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Nakhat -->
+                            <div class="col-md-6">
+                                <div class="result-card p-3 rounded h-100 cursor-pointer" id="cardNakhat" onclick="window.showDetails('nakhat')">
+                                    <div class="d-flex align-items-center mb-2 justify-content-between">
+                                        <div class="d-flex align-items-center">
+                                            <i class="bi bi-moon-stars fs-4 me-2 icon-color"></i>
+                                            <h5 class="mb-0">Nakhat (နက္ခတ်)</h5>
+                                        </div>
+                                        <i class="bi bi-info-circle"></i>
+                                    </div>
+                                    <h3 class="mm-font mt-3 mb-2" id="resNakhat">-</h3>
+                                    <p class="text-sm opacity-75 mb-0" id="descNakhat">Cosmic sign based on year.</p>
+                                </div>
+                            </div>
+
+                            <!-- Age & Extra Details -->
+                            <div class="col-12">
+                                <div class="glass-panel p-3 rounded mt-2">
+                                    <div class="row text-center">
+                                        <div class="col-4 border-end border-secondary-subtle">
+                                            <span class="d-block text-muted small">Age</span>
+                                            <strong class="fs-5" id="resAgeYears">-</strong>
+                                        </div>
+                                        <div class="col-4 border-end border-secondary-subtle">
+                                            <span class="d-block text-muted small">Day Born</span>
+                                            <strong class="fs-5 mm-font" id="resWeekday">-</strong>
+                                        </div>
+                                        <div class="col-4">
+                                            <span class="d-block text-muted small">Total Days</span>
+                                            <strong class="fs-5" id="resTotalDays">-</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Modals -->
+    <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title mm-font fw-bold" id="infoModalLabel"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body mm-font fs-5 lh-lg" id="infoModalBody">
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">ပိတ်မည် (Close)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="appToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage">
+                    Action successful.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Flatpickr JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    
+    <!-- html2canvas for Image Download -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    <!-- Myanmar Calendar Algorithm (ceMmDateTime) -->
+    <script src="https://yan9a.github.io/mmcal/javascript/ceMmDateTime.js"></script>
+
+    <!-- Custom Scripts -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

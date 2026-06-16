@@ -1,0 +1,184 @@
+:root {
+    /* Light Theme Variables */
+    --bg-primary: #f8f9fa;
+    --bg-gradient: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --card-border: rgba(255, 255, 255, 0.5);
+    --text-primary: #2b2d42;
+    --text-secondary: #6c757d;
+    --green-light: #d1e7dd;
+    --green-dark: #0f5132;
+    --red-light: #f8d7da;
+    --red-dark: #842029;
+    --blue-light: #cff4fc;
+    --blue-dark: #055160;
+}
+
+[data-bs-theme="dark"] {
+    /* Dark Theme Variables */
+    --bg-primary: #121212;
+    --bg-gradient: linear-gradient(135deg, #1e1e24 0%, #0a0a0b 100%);
+    --card-bg: rgba(30, 30, 30, 0.7);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --green-light: rgba(15, 81, 50, 0.5);
+    --green-dark: #75b798;
+    --red-light: rgba(132, 32, 41, 0.5);
+    --red-dark: #ea868f;
+    --blue-light: rgba(5, 81, 96, 0.5);
+    --blue-dark: #6edff6;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Myanmar Typography */
+.mm-font {
+    font-family: 'Padauk', sans-serif;
+    line-height: 1.6;
+}
+
+/* Gradients & Text */
+.gradient-text {
+    background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+[data-bs-theme="dark"] .gradient-text {
+    background: linear-gradient(90deg, #7F7FD5 0%, #86A8E7 50%, #91EAE4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Glassmorphism */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+}
+
+.glass-panel {
+    background: rgba(128, 128, 128, 0.05);
+    border: 1px solid var(--card-border);
+}
+
+/* Result Cards Colors */
+.result-card {
+    border: 1px solid var(--card-border);
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.5s ease backwards;
+}
+
+.result-card.good {
+    background-color: var(--green-light);
+    color: var(--green-dark);
+}
+
+.result-card.warning {
+    background-color: var(--red-light);
+    color: var(--red-dark);
+}
+
+.result-card.info {
+    background-color: var(--blue-light);
+    color: var(--blue-dark);
+}
+
+.info-box.blue-box {
+    background-color: var(--blue-light);
+    color: var(--blue-dark);
+    border: 1px solid var(--card-border);
+}
+
+.result-card .icon-color {
+    opacity: 0.8;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.cursor-pointer:hover {
+    filter: brightness(0.95);
+    transform: scale(1.02);
+}
+
+[data-bs-theme="dark"] .cursor-pointer:hover {
+    filter: brightness(1.2);
+}
+
+/* Modal Styling */
+.modal-content.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Form Styling */
+.form-control {
+    color: var(--text-primary) !important;
+    border-color: var(--card-border);
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(75, 108, 183, 0.25);
+    border-color: #4b6cb7;
+}
+
+[data-bs-theme="dark"] .form-control {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.btn-calculate {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: none;
+        color: black;
+    }
+    .theme-switch-wrapper, form, .action-buttons, .gradient-text {
+        display: none !important;
+    }
+    .glass-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    .result-card {
+        page-break-inside: avoid;
+    }
+}
