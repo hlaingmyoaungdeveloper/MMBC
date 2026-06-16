@@ -9,8 +9,19 @@ import { getNakhat } from './nakhat.js';
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const MM_WEEKDAYS = ["တနင်္ဂနွေ", "တနင်္လာ", "အင်္ဂါ", "ဗုဒ္ဓဟူး", "ကြာသပတေး", "သောကြာ", "စနေ"];
-const MM_MONTHS = ["First Waso", "Tagu", "Kason", "Nayon", "Waso", "Wagaung", "Tawthalin", "Thadingyut", "Tazaungmon", "Nadaw", "Pyatho", "Tabodwe", "Tabaung", "Late Tagu", "Late Kason"];
-const MM_MONTHS_MY = ["ပထမ ဝါဆို", "တန်ခူး", "ကဆုန်", "နယုန်", "ဝါဆို", "ဝါခေါင်", "တော်သလင်း", "သီတင်းကျွတ်", "တန်ဆောင်မုန်း", "နတ်တော်", "ပြာသို", "တပို့တွဲ", "တပေါင်း", "နှောင်းတန်ခူး", "နှောင်းကဆုန်"];
+
+// Mapping for Myanmar Months (0-14) based on ceMmDateTime
+const MM_MONTHS_MY = [
+    "ပထမဝါဆို", "တန်ခူး", "ကဆုန်", "နယုန်", "ဝါဆို", "ဝါခေါင်", 
+    "တော်သလင်း", "သီတင်းကျွတ်", "တန်ဆောင်မုန်း", "နတ်တော်", "ပြာသို", 
+    "တပို့တွဲ", "တပေါင်း", "နှောင်းတန်ခူး", "နှောင်းကဆုန်"
+];
+
+// Helper to convert English numbers to Burmese digits
+function toBurmeseDigits(num) {
+    const digits = ['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
+    return num.toString().split('').map(d => digits[parseInt(d)]).join('');
+}
 
 
 export function calculateAstrology(dateString) {
@@ -36,20 +47,30 @@ export function calculateAstrology(dateString) {
             const mmDateData = ceMmDateTime.j2m(jd);
             myanmarYear = mmDateData.my;
             
-            // Format Myanmar Date: (e.g., 1367 Waso Waxing 02)
+            // Format Myanmar Date in full Burmese
+            // e.g., ၁၃၆၈ ခုနှစ် ဝါခေါင် လဆန်း (၀၃) ရက်
             const d = mmDateData.md;
             let phaseStr = "";
+            let dayStr = "";
+            
             if (d < 15) {
-                phaseStr = `Waxing ${String(d).padStart(2, '0')}`;
+                dayStr = toBurmeseDigits(String(d).padStart(2, '0'));
+                phaseStr = `လဆန်း (${dayStr}) ရက်`;
             } else if (d === 15) {
-                phaseStr = "Full Moon";
+                phaseStr = "လပြည့်နေ့";
             } else if (d > 15) {
                 const wday = d - 15;
-                phaseStr = `Waning ${String(wday).padStart(2, '0')}`;
+                dayStr = toBurmeseDigits(String(wday).padStart(2, '0'));
+                
+                // If it's the end of the month (wday 14 or 15 can be new moon 'လကွယ်' depending on month length)
+                // For simplicity, we just use လဆုတ် (xx) ရက်.
+                phaseStr = `လဆုတ် (${dayStr}) ရက်`;
             }
             
-            const monthName = MM_MONTHS[mmDateData.mm] || "Unknown Month";
-            myanmarDateStr = `${myanmarYear} ${monthName} ${phaseStr}`;
+            const monthName = MM_MONTHS_MY[mmDateData.mm] || "အမည်မသိလ";
+            const myanmarYearBurmese = toBurmeseDigits(myanmarYear);
+            
+            myanmarDateStr = `${myanmarYearBurmese} ခုနှစ်၊ ${monthName} ${phaseStr}`;
         } catch (e) {
             console.warn("ceMmDateTime library failed or API changed, using fallback logic.");
             myanmarYear = calculateApproxMyanmarYear(engYear, engMonth, engDay);

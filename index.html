@@ -37,9 +37,12 @@
                 <div class="col-lg-8 col-xl-6 text-center mb-5">
                     <div class="d-flex align-items-center justify-content-center mb-3">
                         <img src="assets/favicon.png" alt="Logo" class="img-fluid me-3" style="max-height: 50px;">
-                        <h1 class="display-4 fw-bold gradient-text mb-0">Myanmar Astrology</h1>
+                        <div>
+                            <h1 class="display-4 fw-bold gradient-text mb-0">Myanmar Astrology</h1>
+                            <h2 class="h4 mm-font fw-bold mt-2 text-primary" style="opacity: 0.9;">မြန်မာ့ရိုးရာဗေဒင်</h2>
+                        </div>
                     </div>
-                    <p class="lead text-muted">Discover your Mahabote, Nakhat, and more.</p>
+                    <p class="lead text-muted">မင်းရဲ့ မဟာဘုတ်နဲ့ နက္ခတ် ကို ရှာပါ</p>
                 </div>
             </div>
 
@@ -50,11 +53,14 @@
                         <h4 class="mb-4"><i class="bi bi-calendar-date text-primary me-2"></i>Enter Birth Date</h4>
                         <form id="astrologyForm">
                             <div class="mb-4">
-                                <label for="birthDate" class="form-label text-muted">Gregorian (English) Date</label>
-                                <input type="date" class="form-control form-control-lg bg-transparent" id="birthDate" required max="">
+                                <label for="birthDate" class="form-label text-muted mm-font">အင်္ဂလိပ် မွေးသက္ကရာဇ် ရွေးချယ်ပါ (English Date)</label>
+                                <div class="input-group input-group-lg">
+                                    <input type="text" class="form-control bg-transparent border-end-0" id="birthDate" required placeholder="Select Date">
+                                    <span class="input-group-text bg-transparent border-start-0 text-muted cursor-pointer" onclick="document.getElementById('birthDate')._flatpickr.open()"><i class="bi bi-calendar3"></i></span>
+                                </div>
                             </div>
-                            <button type="submit" class="btn btn-primary btn-lg w-100 btn-calculate">
-                                <span>Calculate Now</span>
+                            <button type="submit" class="btn btn-primary btn-lg w-100 btn-calculate mm-font">
+                                <span>တွက်ချက်မည်</span>
                                 <i class="bi bi-arrow-right ms-2"></i>
                             </button>
                         </form>
@@ -75,14 +81,15 @@
                         <!-- User Info Summary -->
                         <div class="row g-3 mb-4 text-center">
                             <div class="col-6">
-                                <div class="info-box blue-box p-3 rounded">
-                                    <small class="d-block text-muted mb-1">English DOB</small>
+                                <div class="info-box blue-box p-3 rounded h-100">
+                                    <small class="d-block text-muted mb-1 mm-font">အင်္ဂလိပ် မွေးသက္ကရာဇ်</small>
                                     <strong id="resEngDate" class="fs-5">-</strong>
+                                    <div id="resWeekday" class="text-sm opacity-75 mt-1 mm-font"></div>
                                 </div>
                             </div>
                             <div class="col-6">
-                                <div class="info-box blue-box p-3 rounded">
-                                    <small class="d-block text-muted mb-1">Myanmar DOB</small>
+                                <div class="info-box blue-box p-3 rounded h-100">
+                                    <small class="d-block text-muted mb-1 mm-font">မြန်မာ မွေးသက္ကရာဇ်</small>
                                     <strong id="resMmDate" class="fs-5 mm-font">-</strong>
                                 </div>
                             </div>
@@ -92,7 +99,7 @@
                         <div class="row g-3">
                             <!-- Mahabote -->
                             <div class="col-md-6">
-                                <div class="result-card p-3 rounded h-100 cursor-pointer" id="cardMahabote" onclick="window.showDetails('mahabote')">
+                                <div class="result-card p-3 rounded h-100 cursor-pointer d-flex flex-column" id="cardMahabote" onclick="window.showDetails('mahabote')">
                                     <div class="d-flex align-items-center mb-2 justify-content-between">
                                         <div class="d-flex align-items-center">
                                             <i class="bi bi-stars fs-4 me-2 icon-color"></i>
@@ -101,13 +108,14 @@
                                         <i class="bi bi-info-circle"></i>
                                     </div>
                                     <h3 class="mm-font mt-3 mb-2" id="resMahabote">-</h3>
-                                    <p class="text-sm opacity-75 mb-0" id="descMahabote">Sign based on weekday and year.</p>
+                                    <p class="text-sm opacity-75 mb-3 flex-grow-1" id="descMahabote">Sign based on weekday and year.</p>
+                                    <button class="btn btn-sm btn-outline-primary mt-auto w-100 mm-font rounded-pill" onclick="event.stopPropagation(); window.showDetails('mahabote')">အသေးစိတ်ဖတ်ရန် (Details)</button>
                                 </div>
                             </div>
                             
                             <!-- Nakhat -->
                             <div class="col-md-6">
-                                <div class="result-card p-3 rounded h-100 cursor-pointer" id="cardNakhat" onclick="window.showDetails('nakhat')">
+                                <div class="result-card p-3 rounded h-100 cursor-pointer d-flex flex-column" id="cardNakhat" onclick="window.showDetails('nakhat')">
                                     <div class="d-flex align-items-center mb-2 justify-content-between">
                                         <div class="d-flex align-items-center">
                                             <i class="bi bi-moon-stars fs-4 me-2 icon-color"></i>
@@ -116,29 +124,36 @@
                                         <i class="bi bi-info-circle"></i>
                                     </div>
                                     <h3 class="mm-font mt-3 mb-2" id="resNakhat">-</h3>
-                                    <p class="text-sm opacity-75 mb-0" id="descNakhat">Cosmic sign based on year.</p>
+                                    <p class="text-sm opacity-75 mb-3 flex-grow-1" id="descNakhat">Cosmic sign based on year.</p>
+                                    <button class="btn btn-sm btn-outline-primary mt-auto w-100 mm-font rounded-pill" onclick="event.stopPropagation(); window.showDetails('nakhat')">အသေးစိတ်ဖတ်ရန် (Details)</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Age -->
+                            <div class="col-md-6">
+                                <div class="result-card p-3 rounded h-100" id="cardAge">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="bi bi-person-badge fs-4 me-2 icon-color"></i>
+                                        <h5 class="mb-0">အသက် (Age)</h5>
+                                    </div>
+                                    <h3 class="mm-font mt-3 mb-2" id="resAge">-</h3>
+                                    <p class="text-sm opacity-75 mb-0" id="descAge">Your exact age today.</p>
                                 </div>
                             </div>
 
-                            <!-- Age & Extra Details -->
-                            <div class="col-12">
-                                <div class="glass-panel p-3 rounded mt-2">
-                                    <div class="row text-center">
-                                        <div class="col-4 border-end border-secondary-subtle">
-                                            <span class="d-block text-muted small">Age</span>
-                                            <strong class="fs-5" id="resAgeYears">-</strong>
-                                        </div>
-                                        <div class="col-4 border-end border-secondary-subtle">
-                                            <span class="d-block text-muted small">Day Born</span>
-                                            <strong class="fs-5 mm-font" id="resWeekday">-</strong>
-                                        </div>
-                                        <div class="col-4">
-                                            <span class="d-block text-muted small">Total Days</span>
-                                            <strong class="fs-5" id="resTotalDays">-</strong>
-                                        </div>
+                            <!-- Total Days -->
+                            <div class="col-md-6">
+                                <div class="result-card p-3 rounded h-100" id="cardTotalDays">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="bi bi-calendar-check fs-4 me-2 icon-color"></i>
+                                        <h5 class="mb-0">ဖြတ်သန်းခဲ့သော ရက်ပေါင်း</h5>
                                     </div>
+                                    <h3 class="mm-font mt-3 mb-2" id="resTotalDays">-</h3>
+                                    <p class="text-sm opacity-75 mb-0" id="descTotalDays">Total days you have lived.</p>
                                 </div>
                             </div>
+
+                            <!-- Age & Extra Details section removed because we added dedicated cards -->
                         </div>
                     </div>
                 </div>

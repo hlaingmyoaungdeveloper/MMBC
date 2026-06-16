@@ -11,9 +11,11 @@ export function renderResults(data) {
     // Populate Basic Info
     document.getElementById("resEngDate").textContent = data.engDate;
     document.getElementById("resMmDate").textContent = data.mmDate;
-    document.getElementById("resAgeYears").textContent = `${data.age.years} Yrs, ${data.age.months} Mos`;
     document.getElementById("resWeekday").textContent = `${data.weekday} (${data.weekdayMm})`;
-    document.getElementById("resTotalDays").textContent = `${data.age.totalDays.toLocaleString()} Days`;
+    
+    // Populate Age & Total Days
+    document.getElementById("resAge").textContent = `${data.age.years} နှစ်, ${data.age.months} လ, ${data.age.days} ရက်`;
+    document.getElementById("resTotalDays").textContent = `${data.age.totalDays.toLocaleString()} ရက်`;
 
     // Populate Mahabote
     document.getElementById("resMahabote").textContent = data.mahabote.my;
